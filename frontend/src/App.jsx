@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ClipboardList, Hourglass, Plus, WifiOff } from 'lucide-react'
+import { CheckCircle2, ClipboardList, Hourglass, LogOut, Plus, WifiOff } from 'lucide-react'
 import { advanceBooking, createBooking, getBookings, getNotifications } from './api'
 import BookingCard from './components/BookingCard'
 import NewBookingForm from './components/NewBookingForm'
 import NotificationFeed from './components/NotificationFeed'
 
-export default function App() {
+export default function App({ onLogout }) {
   const [bookings, setBookings] = useState([])
   const [logs, setLogs] = useState([])
   const [loading, setLoading] = useState(true)
@@ -91,14 +91,33 @@ export default function App() {
             </div>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setShowForm(true)}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 font-semibold text-[#2b0f05] shadow-lg shadow-orange-500/30"
-          >
-            <Plus size={18} /> New Booking
-          </motion.button>
+{/*           <motion.button */}
+{/*             whileHover={{ scale: 1.05 }} */}
+{/*             whileTap={{ scale: 0.95 }} */}
+{/*             onClick={() => setShowForm(true)} */}
+{/*             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 font-semibold text-[#2b0f05] shadow-lg shadow-orange-500/30" */}
+{/*           > */}
+{/*             <Plus size={18} /> New Booking */}
+{/*           </motion.button> */}
+          <div className="flex items-center gap-3">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setShowForm(true)}
+              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 font-semibold text-[#2b0f05] shadow-lg shadow-orange-500/30"
+            >
+              <Plus size={18} /> New Booking
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={onLogout}
+              className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/10"
+            >
+              <LogOut size={16} /> Logout
+            </motion.button>
+          </div>
         </header>
 
         {/* error banner */}
