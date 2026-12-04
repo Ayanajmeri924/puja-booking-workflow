@@ -28,3 +28,6 @@ export const getBookings = () => api.get('/bookings').then((r) => r.data)
 export const createBooking = (data) => api.post('/bookings', data).then((r) => r.data)
 export const advanceBooking = (id) => api.post(`/bookings/${id}/advance`).then((r) => r.data)
 export const getNotifications = () => api.get('/notifications').then((r) => r.data)
+export const getTemplates = () => api.get('/templates').then((r) => r.data)
+export const updateTemplate = (id, messageTemplate) =>
+  api.put(`/templates/${id}`, { messageTemplate }).then((r) => r.data)

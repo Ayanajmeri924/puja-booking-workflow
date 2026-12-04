@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ClipboardList, Hourglass, LogOut, Plus, WifiOff } from 'lucide-react'
+import { CheckCircle2, ClipboardList, Hourglass, Plus, WifiOff } from 'lucide-react'
 import { advanceBooking, createBooking, getBookings, getNotifications } from './api'
 import BookingCard from './components/BookingCard'
 import NewBookingForm from './components/NewBookingForm'
 import NotificationFeed from './components/NotificationFeed'
 
-export default function App({ onLogout }) {
+export default function App() {
   const [bookings, setBookings] = useState([])
   const [logs, setLogs] = useState([])
   const [loading, setLoading] = useState(true)
@@ -109,14 +109,14 @@ export default function App({ onLogout }) {
               <Plus size={18} /> New Booking
             </motion.button>
 
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={onLogout}
-              className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/10"
-            >
-              <LogOut size={16} /> Logout
-            </motion.button>
+{/*             <motion.button */}
+{/*               whileHover={{ scale: 1.05 }} */}
+{/*               whileTap={{ scale: 0.95 }} */}
+{/*               onClick={onLogout} */}
+{/*               className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/10" */}
+{/*             > */}
+{/*               <LogOut size={16} /> Logout */}
+{/*             </motion.button> */}
           </div>
         </header>
 
