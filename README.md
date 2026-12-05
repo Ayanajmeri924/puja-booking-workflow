@@ -1,3 +1,9 @@
+## Live demo
+
+https://puja-booking-s5b5.onrender.com
+
+> Hosted on Render's free tier. The backend sleeps after 15 minutes of inactivity, so the first login can take about a minute. Demo data is stored in memory and resets whenever the backend restarts.
+
 # 🪔 Puja Booking Workflow & Notifications
 
 A full-stack app where an admin moves a puja booking through a workflow, and every status change automatically generates a WhatsApp-style notification from an editable template. Every notification is saved to a database and shown as history.
